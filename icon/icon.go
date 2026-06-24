@@ -76,13 +76,13 @@ func (i *Icon) Size(size string) *Icon {
 func (i *Icon) Stroke(stroke string) *Icon {
 	cpy := i.Copy()
 	cpy.StrokeStr = stroke
-	return i
+	return cpy
 }
 
 func (i *Icon) StrokeWidth(width string) *Icon {
 	cpy := i.Copy()
 	cpy.StrokeWidthStr = width
-	return i
+	return cpy
 }
 
 func (i *Icon) Class(className string) *Icon {

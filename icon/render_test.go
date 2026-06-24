@@ -33,3 +33,15 @@ func TestNewRendersTemplAttributes(t *testing.T) {
 		t.Errorf("missing attributes: %s", output.String())
 	}
 }
+
+func TestStrokeMethodsCopyIcon(t *testing.T) {
+	base := New(`<path/>`)
+	changed := base.Stroke("red").StrokeWidth("4")
+
+	if changed.StrokeStr != "red" || changed.StrokeWidthStr != "4" {
+		t.Errorf("changed stroke = %s/%s, want red/4", changed.StrokeStr, changed.StrokeWidthStr)
+	}
+	if base.StrokeStr != "currentColor" || base.StrokeWidthStr != "2" {
+		t.Errorf("base stroke = %s/%s, want currentColor/2", base.StrokeStr, base.StrokeWidthStr)
+	}
+}

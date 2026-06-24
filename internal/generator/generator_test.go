@@ -35,12 +35,12 @@ func TestGenerateSelectedIcons(t *testing.T) {
 		t.Fatal(err)
 	}
 	contents := string(generated)
-	for _, expected := range []string{"package appicons", "const House icon.Definition", "const UserRound icon.Definition"} {
+	for _, expected := range []string{"package appicons", "var House = icon.New", "var UserRound = icon.New"} {
 		if !strings.Contains(contents, expected) {
 			t.Errorf("generated file does not contain %q", expected)
 		}
 	}
-	if strings.Count(contents, "const House ") != 1 {
+	if strings.Count(contents, "var House ") != 1 {
 		t.Error("duplicate selections should generate one declaration")
 	}
 }
@@ -83,7 +83,7 @@ func TestGenerateAllDownloadsZipAndCleansOldTemplOutput(t *testing.T) {
 		t.Fatal(err)
 	}
 	contents := string(generated)
-	for _, expected := range []string{"const House icon.Definition", "const UserRound icon.Definition"} {
+	for _, expected := range []string{"var House = icon.New", "var UserRound = icon.New"} {
 		if !strings.Contains(contents, expected) {
 			t.Errorf("generated file does not contain %q", expected)
 		}
