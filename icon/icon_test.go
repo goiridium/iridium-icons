@@ -3,17 +3,11 @@ package icon_test
 import (
 	"testing"
 
-	"github.com/iridiumgo/iridium-icons/icon"
 	"github.com/iridiumgo/iridium-icons/icon/icons"
 )
 
-func BeforeEach() {
-	icons.Angry = icon.NewIcon(icons.AngryComponent)
-}
-
 func TestIconsSettingChanged(t *testing.T) {
-	BeforeEach()
-	i := icons.Angry
+	i := icons.Angry.Copy()
 	if i.Height != "16" && i.Width != "16" {
 		t.Errorf(`i.Height != "16"  && i.Width != "16"`)
 	}
@@ -23,10 +17,8 @@ func TestIconsSettingChanged(t *testing.T) {
 }
 
 func TestIconsCopy(t *testing.T) {
-	BeforeEach()
-
 	i1 := icons.Angry.Copy().Size("xl")
-	i2 := icons.Angry
+	i2 := icons.Angry.Copy()
 
 	if i1.Height != "48" || i1.Width != "48" {
 		t.Errorf(`i1 size = %sx%s, want 48x48`, i1.Width, i1.Height)
@@ -37,10 +29,8 @@ func TestIconsCopy(t *testing.T) {
 }
 
 func TestIconCopyAfterGlobalChange(t *testing.T) {
-	BeforeEach()
-
 	i1 := icons.Angry.Size("xl")
-	i2 := icons.Angry
+	i2 := icons.Angry.Copy()
 
 	if i1.Height != "48" || i1.Width != "48" {
 		t.Errorf(`i1 size = %sx%s, want 48x48`, i1.Width, i1.Height)
