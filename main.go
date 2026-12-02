@@ -5,7 +5,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/iridiumgo/iridium-icons/internal/generator"
+	"github.com/goiridium/iridium-icons/internal/generator"
 )
 
 func main() {

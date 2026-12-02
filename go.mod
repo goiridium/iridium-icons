@@ -1,4 +1,4 @@
-module github.com/iridiumgo/iridium-icons
+module github.com/goiridium/iridium-icons
 
 go 1.25.0
 

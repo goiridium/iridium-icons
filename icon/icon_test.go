@@ -3,7 +3,7 @@ package icon_test
 import (
 	"testing"
 
-	"github.com/iridiumgo/iridium-icons/icon/icons"
+	"github.com/goiridium/iridium-icons/icon/icons"
 )
 
 func TestIconsSettingChanged(t *testing.T) {
